@@ -14,6 +14,8 @@ const CartSlice = createSlice({
   initialState,
   reducers: {
     addToCart(state, action) {
+      if (action.type === 'cart/addToCart') {
+        console.log('addToCart reducer case triggered:', action.payload);
       // Action to be taken when products are in the cart
       // We have used itemIndex to store the position of items in our cart
       const itemIndex = state.cartItems.findIndex(item => item.id === action.payload.id);
@@ -37,6 +39,7 @@ const CartSlice = createSlice({
       });
       // Add cart items to local storage key is {cartItems}
       localStorage.setItem('cartItems', JSON.stringify(state.cartItems));
+    }
     },
     removeFromCart(state, action) {
       const nextCartItems = state.cartItems.filter(cartItem => cartItem.id !== action.payload);

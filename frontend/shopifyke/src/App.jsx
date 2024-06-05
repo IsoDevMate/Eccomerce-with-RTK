@@ -20,7 +20,6 @@ const App = () => {
                     path="/cart"
                     element={ <Navigate to="/cart"  replace={true} />}
                 />
-          <Route path="/errorpage" exact element={<NotFound />} />
           <Route path="*" exact element={<NotFound />} />
           <Route
                     path="/error-page"

@@ -1,8 +1,8 @@
 /* import { UseSelector } from "react-redux/es/hooks/useSelector"  */ //if you use create async thunk
 import { useDispatch } from "react-redux"
 import { useGetProductsByNameQuery } from "../features/productAPIS"
-import   addToCart   from "../features/cartSlice"
-import { useNavigate } from "react-router-dom"
+import   {addToCart } from "../features/cartSlice"
+//import { useNavigate } from "react-router-dom"
 
 export const Home = () => {
 /*  const { products,status } = UseSelector((state) => state.product)  */
@@ -10,12 +10,14 @@ export const Home = () => {
   console.log("Api", isLoading);
   
   const dispatch=useDispatch()
-const navigate=useNavigate()
+//const navigate=useNavigate()
 
   const handleClick=(product)=>{
+    console.log('Product:', product)
     dispatch(addToCart(product))
-    navigate('/cart')
+   // navigate('/cart')
   }
+  
   console.log(data)
   console.log(error)
 
